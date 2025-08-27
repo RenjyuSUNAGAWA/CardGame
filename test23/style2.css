@@ -1,0 +1,265 @@
+/* style.css */
+
+body {
+    font-family: 'Yomogi', cursive, sans-serif;
+    display: flex; /* カードを横並びにするためにFlexboxを使用 */
+    flex-wrap: wrap; /* 画面幅が狭い場合に折り返す */
+    gap: 20px; /* カード間のスペース */
+    justify-content: center; /* カードを中央に配置 */
+    padding: 20px;
+    background-color: #f0f0f0;
+    margin: 0; /* bodyのデフォルトマージンをリセット */
+}
+
+h1 {
+    width: 100%; /* タイトルがカードと並ばないように幅を100%に */
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+#card-list-container {
+    display: flex; /* JavaScriptで追加されるカードもFlexboxで配置 */
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    width: 100%; /* コンテナも幅100% */
+}
+
+.card-container {
+    border: 1px solid #ccc; /* カードの枠線 */
+    /* border-radius: 8px; 角を丸くする */
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1); /* 影をつけて立体感を出す */
+    width: 220px; /* カード全体の幅 */
+    height: 300px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    text-align: center; /* 画像やテキストを中央寄せ */
+    box-sizing: border-box; /* paddingとborderをwidthに含める */
+}
+
+.character-cost {
+    position: absolute; /* ★追加: 親要素 (.card-container) を基準に配置します */
+    padding: 0px 10px; /* 内側の余白 */
+    background-color: #FFFFFF;
+    border: 2px solid #000000; /* ★変更: 2pxの黒い実線ボーダーを追加 */
+    border-radius: 100px; /* 角を丸くする */
+    font-weight: bold; /* 文字を太くする */
+    font-size: 1.3em; /* 文字サイズ */
+    z-index: 10; /* 他の要素の上に表示されるようにする */
+}
+
+.card-image {
+    max-width: 90%; /* 親要素（カード）の幅に合わせて画像を調整 */
+    /* max-height: 100%; 親要素（カード）の幅に合わせて画像を調整 */
+    margin-top: 18.5px;
+    border-radius: 4px; /* 画像の角も少し丸くする */
+    margin-bottom: 10px; /* 画像の下に少しスペース */
+}
+
+.character-name {
+    position: relative;
+    width: 160px;
+    height: 30px;
+    bottom: 208px;
+    left: 39px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 5px;
+    background-color: rgba(255, 255, 255, 0.0); /* 例: 70%の不透明度 */
+}
+/* 特定のカード（GAME）のnameを上にずらすためのスタイル */
+.name-game-offset {
+    bottom: 210px; /* 元の208pxよりも大きい値にすると、上に移動します。 */
+    /* 例えば、208px + 7px = 215px で7px上に移動 */
+}
+.name-gjaggy-offset {
+    bottom: 205px; /* 元の208pxよりも大きい値にすると、上に移動します。 */
+    /* 例えば、208px + 7px = 215px で7px上に移動 */
+}
+.name-30-offset {
+    bottom: 204px; /* 元の208pxよりも大きい値にすると、上に移動します。 */
+    /* 例えば、208px + 7px = 215px で7px上に移動 */
+}
+
+.character-power {
+    position: absolute;
+    top: 46px;
+    left: 137px;
+    font-weight: bold;
+    font-size: 7.0em;
+    width: 70px; /* ★追加: ここでパワー表示エリアの幅を固定します */
+    text-align: right; /* 数字を右寄せにすると見やすいかもしれません */
+    /* background-color: rgba(255, 0, 0, 0.3);   */
+}
+
+.card-description {
+    font-weight: bold;
+    position: relative;
+    bottom: 59px;
+    right: 9.67px;
+    width: 100.16%;
+    font-size: 0.3em;
+    color: #000000;
+    text-align: left;
+    /* font-weight: bold; */
+    /* border-radius: 8px; 角を丸くする */
+    background-color: rgba(255, 255, 255); /* 例: 70%の不透明度 */
+    padding-top: 0px;
+    padding-bottom: 10px;
+    padding-left: 10px;
+    padding-right: 9px;
+}
+
+.large-square {
+    font-size: 2.8em; /* 現在のフォントサイズの2倍 */
+    /* または具体的なピクセル値 */
+    /* font-size: 30px; */
+}
+.large-font {
+    font-size: 2.8em;
+}
+.large-font2 {
+    font-size: 1.3em;
+}
+
+.underline-text {
+    border-bottom: 1.6px solid red; /* ★変更: アンダーラインの代わりに下ボーダーを使用 */
+    padding-bottom: 0px; /* ★追加: 文字とボーダーの間隔を空ける */
+    display: inline-block; /* border-bottomを正しく機能させるために必要 */
+    /* 必要であれば、色や太さを調整することも可能 */
+    /* text-decoration-color: blue; */
+    /* text-decoration-thickness: 2px; */
+}
+
+
+
+
+
+
+
+/* カードのデフォルト状態でのホバーエフェクト（変更なし） */
+.card-container:not(.no-hover):hover {
+    transform: translateY(-5px);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+}
+
+/* 選択されたカードのスタイル */
+.card-container.selected {
+    /* 背景色は擬似要素で覆うので、ここでは必要なくなります */
+    /* background-color: #E0FFE0; */
+    border-color: #5cb85c; /* 緑色の枠線は維持 */
+    box-shadow: 0 0 15px rgba(92, 184, 92, 0.5); /* より目立つ影も維持 */
+    transform: none; /* ホバー効果を無効にするため */
+    position: relative; /* 子要素（擬似要素）の基準として確保 */
+}
+
+/* ★追加: 選択されたカードを覆う薄緑色のレイヤー */
+.card-container.selected::before {
+    content: ''; /* 擬似要素には content プロパティが必須 */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(192, 255, 192, 0.3); /* 薄緑色 (R:192, G:255, B:192) と透明度0.7 */
+    /* 必要に応じて透明度(0.7の部分)を調整してください。1に近づくほど不透明です。 */
+    z-index: 15; /* 他のカード要素よりは上、選択マークよりは下に設定 */
+    /* 例: z-index: 15; とすると、character-cost(z-index:10)より上、selection-order-mark(z-index:20)より下になります */
+}
+
+/* 選択マークのスタイル (z-index を調整) */
+.selection-order-mark {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    background-color: #647CFF;
+    color: white;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.0em;
+    font-weight: bold;
+    border: 2px solid white;
+    z-index: 20; /* ★変更なし: 最前面に表示されるように20を維持 */
+}
+
+/* .card-container に position: relative; があることを確認 */
+.card-container {
+    border: 1px solid #ccc;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    width: 220px;
+    height: 300px;
+    padding: 10px;
+    background-color: #FFFFFF;
+    text-align: center;
+    box-sizing: border-box;
+    position: relative; /* 必須: 擬似要素のabsolute配置の基準とする */
+    transition: all 0.2s ease-in-out;
+}
+
+/* 選択時はホバー効果を無効にするクラス（変更なし） */
+.card-container.no-hover:hover {
+    transform: none;
+    box-shadow: 0 0 15px rgba(92, 184, 92, 0.5);
+}
+
+
+
+
+
+
+
+#confirm-selection-button {
+    position: fixed; /* 画面に対して固定 */
+    bottom: 50px;    /* 下から20px */
+    right: 50px;     /* 右から20px */
+    background-color: #007bff; /* ボタンの背景色 */
+    color: white;            /* 文字色 */
+    border: none;            /* ボーダーなし */
+    border-radius: 5px;      /* 角を丸くする */
+    padding: 15px 25px;      /* パディング */
+    font-size: 1.2em;        /* フォントサイズ */
+    cursor: pointer;         /* カーソルをポインターに */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 影 */
+    z-index: 1000;           /* 他の要素より手前に表示 */
+}
+
+#confirm-selection-button:hover {
+    background-color: #0056b3; /* ホバー時の背景色 */
+}
+
+/* ★追加: 選択ボタン活性時のスタイル */
+#confirm-selection-button:not(:disabled) {
+    opacity: 1;
+    cursor: pointer;
+}
+
+#back-button {
+    position: fixed; /* 画面に対して固定 */
+    bottom: 50px;    /* 下から20px */
+    left: 50px;     /* 右から20px */
+    background-color: #007bff; /* ボタンの背景色 */
+    color: white;            /* 文字色 */
+    border: none;            /* ボーダーなし */
+    border-radius: 5px;      /* 角を丸くする */
+    padding: 15px 25px;      /* パディング */
+    font-size: 1.2em;        /* フォントサイズ */
+    cursor: pointer;         /* カーソルをポインターに */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* 影 */
+    z-index: 1000;           /* 他の要素より手前に表示 */
+}
+
+#back-button:hover {
+    background-color: #0056b3; /* ホバー時の背景色 */
+}
+
+/* ★追加: 選択ボタン活性時のスタイル */
+#back-button:not(:disabled) {
+    opacity: 1;
+    cursor: pointer;
+}

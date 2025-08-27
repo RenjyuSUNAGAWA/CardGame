@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バトル画面</title>
+    <link href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="battle.css">
+    <link rel="stylesheet" href="battle2.css">
+</head>
+<body>
+    <h1>Player2</h1>
+    <!-- <button id="back-button2">カード選択に戻る</button> -->
+    <button id="Player1-button">Player1へ</button>
+
+    <!-- 敵のHPバー -->
+    <div id="enemy-hp-bar2" class="enemy-hp-bar-wrapper2">
+        <div class="hp-fill2" id="enemy-hp-fill2">
+            <span class="hp-text2" id="enemy-hp-text2"><span id="enemy-hp-value2">1000</span>/1000</span>
+        </div>
+    </div>
+
+
+    <div id="battle-area" class="battle-area11">
+    </div>
+
+    <!-- サイコロ（丸の中に数字表示） -->
+    <div id="dice-button2">
+    <div class="dot2"></div> <!-- 0 -->
+    <div class="dot2"></div> <!-- 1 -->
+    <div class="dot2"></div> <!-- 2 -->
+    <div class="dot2"></div> <!-- 3 -->
+    <div class="dot2"></div> <!-- 4 -->
+    <div class="dot2"></div> <!-- 5 -->
+    <div class="dot2"></div> <!-- 6 -->
+    <div class="dot2"></div> <!-- 7 -->
+    <div class="dot2"></div> <!-- 8 -->
+    </div>    
+
+    <div id="timer-container2">
+        <h2 id="countdown-display2">10:00</h2>
+        <input type="number" id="timer-input2" placeholder="秒数を入力 (例: 600)">
+        <div class="timer-buttons2">
+            <button id="start-stop-timer-button2">スタート</button>
+        </div>
+    </div>
+        <!-- エナジー表示 -->
+        <div id="energy-container2">
+            <div class="energy-circle2" id="energy-circle2">
+                <span id="energy-value2">0</span>
+            </div>
+        </div>
+
+
+    <div id="battle-area2">
+    </div>
+
+    <!-- 装甲（シールド） -->
+    <div id="shield-container2">
+        <div id="shield-icon2">
+            <img src="img/ShieldIcon.jpg" alt="Shield Icon2">
+            <span id="shield-value2">0</span>
+        </div>
+    </div>    
+
+    <div id="hp-bar-container2">
+         <div id="hp-main-area2">       
+            <div class="hp-bar-wrapper2">
+                <div id="player-hp-bar2" class="hp-bar2">
+                    <div class="hp-fill2">
+                        <span id="player-hp-value2" class="hp-text-overlay2">100</span>/<span id="player-max-hp2" class="hp-text-overlay2">100</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hp-setting-area2">
+                <input type="number" id="initial-hp-input2" placeholder="HPを入力" value="1000">
+                <button id="set-hp-button2">設定</button>
+            </div>  
+        </div>
+    </div>    
+
+    <div id="game-area2">
+        <div id="player-hand2-container2">
+            手札
+        </div>
+        <div id="deck2-container2">
+            <div id="deck2-placeholder2">山札</div>
+        </div>
+        <div id="graveyard2-container2">
+            <div id="graveyard2-placeholder2">墓地</div>
+            <span id="graveyard2-count2">0</span>
+        </div>
+    </div>
+
+    <div id="graveyard2-modal2" class="modal2">
+        <div class="modal-content2">
+            <span class="close-button2">&times;</span>
+            <h2>墓地カード一覧</h2>
+            <div id="graveyard2-card-list2">
+                </div>
+        </div>
+    </div>
+
+    <script src="battle.js"></script>
+    <script src="battle2.js"></script>
+</body>
+</html>
